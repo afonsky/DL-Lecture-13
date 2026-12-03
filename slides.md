@@ -60,7 +60,15 @@ src: ./slides/2_BERT.md
 ---
 
 ---
+src: ./slides/2b_bert_in_practice.md
+---
+
+---
 src: ./slides/3_GPT.md
+---
+
+---
+src: ./slides/3b_decoder_inference.md
 ---
 
 ---
@@ -76,7 +84,15 @@ src: ./slides/6_LoRA_MoE.md
 ---
 
 ---
+src: ./slides/6b_adaptation_choices.md
+---
+
+---
 src: ./slides/7_LLMs_in_practice.md
+---
+
+---
+src: ./slides/7b_rag_diagnosis.md
 ---
 
 ---
@@ -85,4 +101,8 @@ src: ./slides/8_LLM_challenges.md
 
 ---
 src: ./slides/0_end.md
+---
+
+---
+src: ./slides/9_course_wrap_up.md
 ---
