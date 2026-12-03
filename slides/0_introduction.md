@@ -14,14 +14,14 @@
   * ##### Data source: [https://llm-timeline.com](https://llm-timeline.com)
 
 ---
-zoom: 0.7
+zoom: 0.75
 ---
 
 # LLM Timeline
 
 <script setup>
 const timelineSource = `
-> DEFAULTVIEW 2017-01-01|2026-12-31
+> DEFAULTVIEW 2016-11-01|2026-12-31
 - [2017-06-12] #green Transformer | 'Attention Is All You Need' paper introduces the Transformer architecture — the foundation of all modern LLMs.
 - [2018-02-15] #green ELMo | Embeddings from Language Models. Contextualized word representations using bidirectional LSTMs.
 - [2018-06-11] #green GPT-1 | First GPT model. Decoder-only transformer demonstrating generative pre-training for language understanding.
@@ -64,6 +64,10 @@ const timelineSource = `
 </script>
 
 <ChronosTimeline :source="timelineSource" />
+
+<br>
+
+#### Data source: [https://llm-timeline.com/](https://llm-timeline.com/)
 
 ---
 layout: center
