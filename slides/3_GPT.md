@@ -304,20 +304,16 @@ zoom: 0.95
 
 **Key architectural details of a GPT-style Transformer block:**
 
-```
-Input tokens → Token Embeddings + Position Embeddings
-   ↓
-┌─────────────────────────────────────────────┐
-│  Multi-Head Causal Self-Attention           │  ← masked: can't look right
-│  (each token attends to all past tokens)    │
-│                                             │
-│  LayerNorm + Residual                       │
-│                                             │
-│  Feed-Forward Network (2-layer MLP)         │  ← 4× hidden size
-│  LayerNorm + Residual                       │
-└─────────────────────────────────────────────┘
-   ↓ (repeat N times)
-Output → Linear + Softmax → next token probabilities
+```mermaid {theme: 'neutral'}
+%%{init: {"htmlLabels": false, "flowchart": {"padding": 8, "rankSpacing": 24, "nodeSpacing": 22}}}%%
+flowchart LR
+  input["Input tokens<br/>Token + position embeddings"] --> attn
+  subgraph repeat["Transformer block × N"]
+    attn["Multi-head causal<br/>self-attention<br/>Prefix only"] --> norm1["LayerNorm<br/>+ residual"]
+    norm1 --> ff["Feed-forward network<br/>2-layer MLP<br> 4× hidden size"]
+    ff --> norm2["LayerNorm<br/>+ residual"]
+  end
+  norm2 --> output["Linear + softmax<br/>Next-token probabilities"]
 ```
 
 **Karpathy:** *"A GPT is just a sequence of Transformer blocks predicting the next token. That's it. And somehow, it learns to reason."*

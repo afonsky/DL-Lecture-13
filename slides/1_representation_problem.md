@@ -124,22 +124,21 @@ walked - walk + swim ≈ swam
 
 ##### **ELMo** ([Embeddings from Language Models, Peters et al., 2018](https://arxiv.org/abs/1802.05365)) — first major contextual representation
 
-<div class="grid grid-cols-[3fr_2fr] gap-8">
+<div class="grid grid-cols-[3fr_2fr] gap-12">
 <div>
 
 **Key idea:** Pretrain a deep **bidirectional LSTM** on language modeling, then use all layer representations
 
-```
-Input:   "I went to the bank to deposit cash"
-                ↑
-Layer 0: character CNN → base embedding
-Layer 1: BiLSTM → captures local syntax
-Layer 2: BiLSTM → captures semantics
+<div class="text-sm leading-tight"><strong>Input</strong>: “I went to the bank to deposit cash”</div>
 
-ELMo("bank") = γ·(w₀·h₀ + w₁·h₁ + w₂·h₂)
-                ↑
-  task-specific learned weighted sum
+```mermaid {theme: 'neutral', scale: 0.83}
+%%{init: {"htmlLabels": false, "flowchart": {"padding": 8, "rankSpacing": 24, "nodeSpacing": 22}}}%%
+flowchart LR
+  c["Layer 0<br/>Character CNN<br/>Embedding h₀"] --> l1["Layer 1<br> BiLSTM<br/>Local syntax h₁"]
+  l1 --> l2["Layer 2<br> BiLSTM<br/>Semantics h₂"]
 ```
+
+<div class="text-sm leading-tight"><strong>Task-specific learned weighted sum</strong><br>ELMo(“bank”) = γ·(w₀·h₀ + w₁·h₁ + w₂·h₂)</div>
 
 <br>
 
@@ -151,17 +150,15 @@ ELMo("bank") = γ·(w₀·h₀ + w₁·h₁ + w₂·h₂)
 <div>
 
 <br>
+<br>
+<br>
 
 **Limitation:** ELMo is a **feature extractor**, not a full pre-training framework
 
-```
-Pretrained BiLSTM
-(frozen after ELMo training)
-        ↓
-  ELMo features    ←─────┐
-        +                │
-Task-specific model  ────┘
-(e.g. BiLSTM+CRF for NER)
+```mermaid {theme: 'neutral', scale: 0.78}
+%%{init: {"htmlLabels": false, "flowchart": {"padding": 8, "rankSpacing": 24, "nodeSpacing": 22}}}%%
+flowchart LR
+  model["Pretrained BiLSTM<br/>(frozen after ELMo training)"]--ELMo features--> task["Task-specific model<br/>(e.g. BiLSTM+CRF for NER)"]
 ```
 
 Every new task still needs its **own architecture** designed from scratch

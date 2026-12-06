@@ -306,14 +306,12 @@ Agent RESPONDS: "The answer is Berlin."
 <br>
 
 **Multi-agent systems:**
-```
-Orchestrator LLM
-  ├── Research Agent
-  │     └── web_search()
-  ├── Analyst Agent
-  │     └── python_exec()
-  └── Writer Agent
-        └── draft_report()
+```mermaid {theme: 'neutral', scale: 0.66}
+%%{init: {"htmlLabels": false, "flowchart": {"padding": 8, "rankSpacing": 24, "nodeSpacing": 22}}}%%
+flowchart TD
+  lead["LLM coordinator"] --> research["Research Agent<br/>web_search()"]
+  lead --> analyst["Analyst Agent<br/>python_exec()"]
+  lead --> writer["Writer Agent<br/>draft_report()"]
 ```
 
 Frameworks: [**LangChain**](https://github.com/langchain-ai/langchain), [**AutoGen**](https://arxiv.org/abs/2308.08155), [**CrewAI**](https://github.com/crewaiinc/crewai), [**smolagents**](https://github.com/huggingface/smolagents)
@@ -334,20 +332,11 @@ zoom: 0.83
 
 [**MCP**](https://en.wikipedia.org/wiki/Model_Context_Protocol) (Anthropic, Nov 2024) = open standard for connecting LLMs to external context
 
-```
-     Without MCP:              With MCP:
-┌────────────────────┐     ┌──────────────┐
-│ ChatGPT plugin API │     │              │
-│ LangChain tool     │     │  Any LLM     │
-│ AutoGen connector  │     │  (Claude,    │
-│ custom glue code   │     │  GPT, Llama) │
-│        ...         │     │              │
-└────────────────────┘     └──────┬───────┘
-       fragmented                 │ MCP (standard)
-                           ┌──────┴───────┐
-                           │  MCP Server  │
-                           │  (any tool)  │
-                           └──────────────┘
+```mermaid {theme: 'neutral', scale: 0.81}
+%%{init: {"htmlLabels": false, "flowchart": {"padding": 8, "rankSpacing": 24, "nodeSpacing": 22}}}%%
+flowchart LR
+  custom["Without MCP<br/>ChatGPT plugin API<br/>LangChain tool<br/>AutoGen connector<br/>Custom glue code"]
+  lm["With MCP<br/>LLM host<br/>(e.g. Claude, GPT, Llama)"] -->|MCP standard| server["MCP server<br/>(external tool)"]
 ```
 
 **Analogy:** MCP is to LLM tools what USB is to peripherals — one universal interface
@@ -359,21 +348,14 @@ zoom: 0.83
 
 **MCP architecture:**
 
-```
- Host Application
- (Claude Desktop,
-  Cursor, VS Code)
-       │
-  MCP Client
-       │  JSON-RPC over
-       │  stdio / HTTP
-  MCP Server
-       │
-   ┌───┴────────┐
-   │ Resources  │  ← files, databases
-   │ Tools      │  ← functions to call
-   │ Prompts    │  ← reusable templates
-   └────────────┘
+```mermaid {theme: 'neutral', scale: 0.72}
+%%{init: {"htmlLabels": false, "flowchart": {"padding": 8, "rankSpacing": 24, "nodeSpacing": 22}}}%%
+flowchart TD
+  client["Host application<br/>(Claude Desktop, Cursor, VS Code)<br/>MCP client"]
+  client <-->|JSON-RPC over stdio / HTTP| server["MCP server"]
+  server --> resources["Resources<br/>Files, databases"]
+  server --> tools["Tools<br/>Functions to call"]
+  server --> prompts["Prompts<br/>Reusable templates"]
 ```
 
 **Already adopted by:** Cursor, VS Code Copilot, Claude Desktop, Zed, Windsurf, many more
